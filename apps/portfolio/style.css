@@ -1,0 +1,267 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    cursor: none;
+    background: #ffffff;
+}
+
+/* Container */
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Background and Reveal Layers */
+.background-layer,
+.reveal-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.3s ease-out;
+}
+
+.background-layer {
+    background-image: url('images/headshot.jpg');
+    z-index: 1;
+}
+
+.reveal-layer {
+    background-image: url('images/helmet.jpg');
+    z-index: 2;
+    clip-path: circle(0px at 0 0);
+    pointer-events: none;
+}
+
+/* Wave Lines Background */
+.wave-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.wave-line {
+    transition: d 0.3s ease-out;
+}
+
+/* Blob Cursor */
+.blob-cursor {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
+    background: transparent;
+    pointer-events: none;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    transition: border-radius 0.3s ease;
+    mix-blend-mode: normal;
+    will-change: transform, border-radius;
+}
+
+/* Blob Trail */
+.blob-trail-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9;
+}
+
+.blob-trail {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+    animation: fadeTrail 0.6s ease-out forwards;
+}
+
+@keyframes fadeTrail {
+    0% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+/* Name Container - Top Left */
+.name-container {
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    z-index: 100;
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 0.9;
+    color: #000000;
+    transition: color 0.3s ease;
+    will-change: transform, color;
+}
+
+.name span {
+    display: block;
+}
+
+.first-name {
+    margin-bottom: 8px;
+}
+
+/* Navigation - Top Right */
+.nav-container {
+    position: absolute;
+    top: 60px;
+    right: 60px;
+    z-index: 100;
+}
+
+.portfolio-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.3s ease, opacity 0.3s ease;
+    will-change: transform, color;
+    letter-spacing: 0.5px;
+}
+
+.portfolio-link:hover {
+    opacity: 0.7;
+}
+
+/* Social Media Icons - Bottom Right */
+.social-container {
+    position: absolute;
+    bottom: 60px;
+    right: 60px;
+    display: flex;
+    gap: 24px;
+    z-index: 100;
+    will-change: transform;
+}
+
+.social-link {
+    width: 28px;
+    height: 28px;
+    color: #000000;
+    transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    will-change: transform, color;
+}
+
+.social-link:hover {
+    opacity: 0.7;
+    transform: scale(1.1);
+}
+
+.social-link svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Inverted State for Text Elements */
+[data-invertible].inverted,
+[data-invertible].inverted .name,
+[data-invertible].inverted .portfolio-link,
+[data-invertible].inverted .social-link {
+    color: #ffffff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .name-container {
+        top: 40px;
+        left: 40px;
+    }
+
+    .name {
+        font-size: 48px;
+    }
+
+    .nav-container {
+        top: 40px;
+        right: 40px;
+    }
+
+    .portfolio-link {
+        font-size: 16px;
+    }
+
+    .social-container {
+        bottom: 40px;
+        right: 40px;
+        gap: 20px;
+    }
+
+    .social-link {
+        width: 24px;
+        height: 24px;
+    }
+
+    .blob-cursor {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .name-container {
+        top: 30px;
+        left: 30px;
+    }
+
+    .name {
+        font-size: 36px;
+    }
+
+    .nav-container {
+        top: 30px;
+        right: 30px;
+    }
+
+    .social-container {
+        bottom: 30px;
+        right: 30px;
+        gap: 16px;
+    }
+
+    .blob-cursor {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* Loading State */
+body.loading {
+    opacity: 0;
+}
+
+body.loaded {
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
