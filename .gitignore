@@ -8,3 +8,13 @@ build/
 *.log
 .vscode/
 .idea/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# TypeScript
+*.tsbuildinfo
+
+# Vitest
+.vitest/
